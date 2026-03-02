@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Guess The Number Game</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #afd7b9, #91f49b);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .game-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 300px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        input {
+            padding: 10px;
+            width: 80%;
+            margin: 10px 0;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            background: #3491cf;
+            color: rgb(255, 255, 255);
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5cbbf7;
+        }
+
+        .message {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .attempts {
+            margin-top: 5px;
+            color: rgb(255, 255, 255);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="game-container">
+    <h1>Guess The Number</h1>
+    <p>Pick a number between 1 and 100</p>
+
+    <input type="number" id="guessInput" placeholder="Enter your guess">
+    <br>
+    <button onclick="checkGuess()">Guess</button>
+
+    <div class="message" id="message"></div>
+    <div class="attempts" id="attempts"></div>
+</div>
+
+<script>
+    let randomNumber = Math.floor(Math.random() * 100) + 1;
+    let attemptCount = 0;
+
+    function checkGuess() {
+        const userGuess = Number(document.getElementById("guessInput").value);
+        const message = document.getElementById("message");
+        const attempts = document.getElementById("attempts");
+
+        attemptCount++;
+
+        if (!userGuess) {
+            message.textContent = "Please enter a number!";
+            return;
+        }
+
+        if (userGuess === randomNumber) {
+            message.textContent = "🎉 Correct! You guessed the number!";
+            message.style.color = "green";
+        } else if (userGuess > randomNumber) {
+            message.textContent = "📉 Greater tha guessed number🤦‍♂️! Try again.";
+            message.style.color = "red";
+        } else {
+            message.textContent = "📈 Less than guessed nunber 🤲! Try again.";
+            message.style.color = "red";
+        }
+
+        attempts.textContent = "Attempts: " + attemptCount;
+    }
+</script>
+
+</body>
+</html>
